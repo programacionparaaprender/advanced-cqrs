@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: auth-service
+  cloud:
+    config:
+      uri: http://localhost:8888
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/auth_db_dev
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    preferIpAddress: true
+
+server:
+  port: 8081
+
+jwt:
+  secret: MyVerySecretKeyForJWTTokenGenerationAndValidation123456789
+  expiration: 86400000
+
+logging:
+  level:
+    root: DEBUG
+    com.formacionbdi.springboot.app.auth: DEBUG
